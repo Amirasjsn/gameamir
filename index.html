@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>بازی دوز ❌⭕</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f0f0f0;
+      margin: 0;
+      padding: 40px;
+      background-color: rgb(10, 103, 140);
+    }
+    h1 {
+      color: #333;
+    }
+    #board {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      grid-template-rows: repeat(3, 100px);
+      gap: 5px;
+      margin: 20px auto;
+      width: max-content;
+    }
+    .cell {
+      width: 100px;
+      height: 100px;
+      background: white;
+      border-radius: 15px;
+      font-size: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      transition: 0.2s;
+    }
+    .cell:hover {
+      background: #ddd;
+    }
+    #status {
+      font-size: 20px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #4CAF50;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h1>بازی امیرحسین وبنیامین ❌⭕</h1>
+  <div id="board"></div>
+  <p id="status">نوبت: ❌</p>
+  <button onclick="resetGame()">شروع دوباره 🔄</button>
+
+  <script>
+    const board = document.getElementById("board");
+    const statusText = document.getElementById("status");
+    let currentPlayer = "❌";
+    let gameActive = true;
+    let cells = ["", "", "", "", "", "", "", "", ""];
+
+    function renderBoard() {
+      board.innerHTML = "";
+      cells.forEach((cell, index) => {
+        const cellDiv = document.createElement("div");
+        cellDiv.classList.add("cell");
+        cellDiv.innerText = cell;
+        cellDiv.addEventListener("click", () => cellClick(index));
+        board.appendChild(cellDiv);
+      });
+    }
+
+    function cellClick(index) {
+      if (cells[index] === "" && gameActive) {
+        cells[index] = currentPlayer;
+        renderBoard();
+        checkWinner();
+        currentPlayer = currentPlayer === "❌" ? "⭕" : "❌";
+        if (gameActive) {
+          statusText.innerText = "نوبت: " + currentPlayer;
+        }
+      }
+    }
+
+    function checkWinner() {
+      const winningCombinations = [
+        [0,1,2], [3,4,5], [6,7,8],
+        [0,3,6], [1,4,7], [2,5,8],
+        [0,4,8], [2,4,6]
+      ];
+
+      for (let combo of winningCombinations) {
+        const [a, b, c] = combo;
+        if (cells[a] && cells[a] === cells[b] && cells[a] === cells[c]) {
+          statusText.innerText = "🎉 برنده: " + cells[a];
+          gameActive = false;
+          return;
+        }
+      }
+
+      if (!cells.includes("")) {
+        statusText.innerText = "😅 مساوی شد!";
+        gameActive = false;
+      }
+    }
+
+    function resetGame() {
+      currentPlayer = "❌";
+      gameActive = true;
+      cells = ["", "", "", "", "", "", "", "", ""];
+      statusText.innerText = "نوبت: ❌";
+      renderBoard();
+    }
+
+    renderBoard();
+  </script>
+</body>
+</html>
